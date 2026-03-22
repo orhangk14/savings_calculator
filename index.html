@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weekly Savings Calculator | How Much Should You Save?</title>
+  <meta name="description" content="Calculate how much you need to save each week to reach your savings goal. Simple and fast savings calculator.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 420px;
+      margin: 80px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 8px;
+      font-size: 24px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 6px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background: #111;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #333;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .sub {
+      margin-top: 5px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .seo-text {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>How Much Should You Save Each Week?</h1>
+
+    <p>
+      Enter your savings goal and desired timeframe. We will calculate the
+      weekly savings rate required to help you reach your target.
+    </p>
+
+    <input id="goal" type="number" placeholder="Savings Goal ($)" />
+
+    <div class="row">
+      <input id="days" type="number" placeholder="Days" />
+      <input id="weeks" type="number" placeholder="Weeks" />
+      <input id="months" type="number" placeholder="Months" />
+      <input id="years" type="number" placeholder="Years" />
+    </div>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="result"></div>
+    <div class="sub" id="sub"></div>
+
+    <p class="seo-text">
+      This savings calculator helps you determine how much to save weekly or daily
+      to reach your financial goal within a specific timeframe.
+    </p>
+  </div>
+
+  <script>
+    function calculate() {
+      let goal = parseFloat(document.getElementById("goal").value) || 0;
+
+      let days = parseFloat(document.getElementById("days").value) || 0;
+      let weeks = parseFloat(document.getElementById("weeks").value) || 0;
+      let months = parseFloat(document.getElementById("months").value) || 0;
+      let years = parseFloat(document.getElementById("years").value) || 0;
+
+      let totalDays = days + (weeks * 7) + (months * 30.44) + (years * 365);
+
+      if (goal <= 0 || totalDays <= 0) {
+        document.getElementById("result").innerText = "Enter valid inputs";
+        document.getElementById("sub").innerText = "";
+        return;
+      }
+
+      let weekly = goal / (totalDays / 7);
+      let daily = goal / totalDays;
+
+      document.getElementById("result").innerText =
+        "You need to save $" + weekly.toFixed(2) + " per week to achieve your goal.";
+
+      document.getElementById("sub").innerText =
+        "That’s approximately $" + daily.toFixed(2) + " per day.";
+    }
+  </script>
+
+</body>
+</html>
